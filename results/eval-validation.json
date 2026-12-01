@@ -1,0 +1,196 @@
+{
+ "validator": "validate/validate_eval.py",
+ "label": "separately implemented local validation",
+ "scope": "Recomputes MSE, MAE, MNE per method and region from saved squared errors, L, intervals, sign tests, verdicts and counts. Does not check the GP fit, the score definition, the data window or the model code.",
+ "inputs": {
+  "results/extension-analysis.json": "14e862e661c90898f7a3258cf4738bbe49a4668e3cac12ccddaeec92b444ad5e",
+  "results/eval/NM-primary/seed1000.json": "65ba314fba0d96407c269c83eb0310b27647bf554fe4c4b0909999f992bce30d",
+  "results/eval/NM-primary/seed1001.json": "fc32ffcc60efe7c718af5c938e908eb764cb45eb129fda9dd7337eb2c4fe504d",
+  "results/eval/NM-primary/seed1002.json": "f044801fa540a1975a66ae4145521f2a7447c06722f4dc9b776c05a2f4389cb7",
+  "results/eval/NM-primary/seed1003.json": "d2d7da7c5604ed70a8508d4b21f5117fd8f96aa9c1e7478e10c56286b198e1f1",
+  "results/eval/NM-primary/seed1004.json": "e35282b4a1294dd7f241383ce865ce8b30b0fd13d13da9f8dd0e4f21c9534c7d",
+  "results/eval/NM-primary/seed1005.json": "a78dcaf86fab0c2f280e3835a74e5bd5fbf1e6bec91d207cf98c90a63c5c005c",
+  "results/eval/NM-primary/seed1006.json": "b93af101dd587b1cfe17f81319f02959a51f1861dc60c5c6f6ab91558eba930f",
+  "results/eval/NM-primary/seed1007.json": "c0df9edee84d5d1652253de6443478449bf7dd47510449120107e825a818c21b",
+  "results/eval/NM-primary/seed1008.json": "fabe2a3563c51f1bb0db8e1e9df3c02df50bbdccc488f7b5844aebe2a49e023c",
+  "results/eval/NM-primary/seed1009.json": "f8e757d1a31b6d97fee637eee0406707da9f058d575936f92888652dd6474ee3",
+  "results/eval/NM-primary/seed1010.json": "d4ce43e2dd406c070c74a349fc09ab1e4cfbbed72ce124cec42bd58aff9b262f",
+  "results/eval/NM-primary/seed1011.json": "be199328f64908a71274e525494654906d877f0b2c968074e53f909d4d2a7c73",
+  "results/eval/NM-primary/seed1012.json": "c5b06ed44559e1d679d1d3730cf70c4108465437c7e8f193818582bd22bd92a9",
+  "results/eval/NM-primary/seed1013.json": "4ed4b015a8c849c59723de1e0f0c79689e7f40bf5bee82f497e17ffc8d937e6a",
+  "results/eval/NM-primary/seed1014.json": "b5c362d97753d1360f676f3fb00dbf44af393d49780e7c2c9ae2640189d5804e",
+  "results/eval/NM-primary/seed1015.json": "a15dfcdac96e62e458a083e891a8afbbcd66660baee9ea3360b508c06cc8e185",
+  "results/eval/NM-mechanism/seed1000.json": "430a8a7764e1ba307b00a9be2a5e39cd67fea8b1e9d1377b251508df64015593",
+  "results/eval/NM-mechanism/seed1001.json": "ffe799b77c7583bbbfb1c178e9627a449fd3d5c7d3ebcd19ce657e50521d38ea",
+  "results/eval/NM-mechanism/seed1002.json": "166ed5c23e6cbca873a73a31997b202bd402e20ce5995256cc1930bb4c498ac4",
+  "results/eval/NM-mechanism/seed1003.json": "68e47c4faa30b57fce681f87f26b3b6b07ee7af8f61560ec7a19e05723a6e2dd",
+  "results/eval/NM-mechanism/seed1004.json": "5b6ebe19691f2e343b960c186c13be7781b16a69ad09570476f56f0597640abf",
+  "results/eval/NM-mechanism/seed1005.json": "0b7392b8921bef1cb93d305b0e6d837dbef6696fb2d04efa0187ef0dd349651f",
+  "results/eval/NM-mechanism/seed1006.json": "13e4b47a07dff353314cf20a4a3431ad4f159ec50e46706c29b160a50b29769e",
+  "results/eval/NM-mechanism/seed1007.json": "482cfdf5cd5485913fc7ad7336307410559698f92034578cbebd0b01999afd04",
+  "results/eval/NM-mechanism/seed1008.json": "f6f7c9636d2341382aaf2747b383b78d2036efdc57b2a30cb059f61e53a14117",
+  "results/eval/NM-mechanism/seed1009.json": "37f1eb3cbdc80578afe2d2432fde540156c08bb43e319eb1a5cc7a07349a02ea",
+  "results/eval/NM-mechanism/seed1010.json": "fd418be900ab09430dc3990e6f60e4fee38491b62f5d174a0bcc53a1433ccab6",
+  "results/eval/NM-mechanism/seed1011.json": "4ccf637a8b8b4ac1897b4418f4fc053f2d26189f0ab1ce5c70c2d6f841cc7617",
+  "results/eval/NM-mechanism/seed1012.json": "b9c8f0f19d560adbbf15eb281d6a79b5d1d368975f8b79e43eb167b16c757347",
+  "results/eval/NM-mechanism/seed1013.json": "896263422365d9a63fee469b696926c038b064308d1446f1cfe6b28b2a14037f",
+  "results/eval/NM-mechanism/seed1014.json": "8b4f28c87b6e0e296c3b2cac91a1d2d4f723e61d85f60a9d0cdcba5cca3ec39c",
+  "results/eval/NM-mechanism/seed1015.json": "241118a4c9d24ac4bd457f51f0a80423d450546885376beb1a71bd9735e4f878",
+  "results/receipts/NM-primary.json.gz": "5006f86490db5ec89cde566d90997de2c68aa5da9ed3ce11299960b023ad7d44",
+  "results/receipts/NM-mechanism.json.gz": "f5c097fb61b39d3a4dc1985802fb53f23cbb79cea8cfd122e74f595110179b2c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "receipt primary: exit 0, sealed runner hash, PROTOCOL parquet hash, arm name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress primary: seeds 1000 to 1015 once each, 7,472 tiles",
+   "ok": true,
+   "detail": "16 lines"
+  },
+  {
+   "name": "receipt mechanism: exit 0, sealed runner hash, PROTOCOL parquet hash, arm name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress mechanism: seeds 1000 to 1015 once each, 7,472 tiles",
+   "ok": true,
+   "detail": "16 lines"
+  },
+  {
+   "name": "seal intact (sha256 of every sealed file)",
+   "ok": true,
+   "detail": "6 of 6 unchanged"
+  },
+  {
+   "name": "raw identities (split sizes, region membership, MSE/MAE/MNE from sq_err, grids, seed fields)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-seed primary L matches reported (16 of 16)",
+   "ok": true,
+   "detail": "mismatched seeds: []"
+  },
+  {
+   "name": "per-seed mechanism L matches reported (16 of 16)",
+   "ok": true,
+   "detail": "mismatched seeds: []"
+  },
+  {
+   "name": "primary endpoint mean, SD, 95% and 90% CI, sign count and p match reported",
+   "ok": true,
+   "detail": "recomputed mean -0.012678, CI95 -0.0752 to 0.0498, 8 of 16 negative"
+  },
+  {
+   "name": "mechanism arm summary matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "paired mechanism minus primary summary matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary dense_L_primary matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary dense_L_mechanism matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary sparse_MAE_L_primary matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary sparse_MNE_L_primary matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "GP MSE above FBKR counts match reported",
+   "ok": true,
+   "detail": "recomputed {'dense': 16, 'sparse': 16}"
+  },
+  {
+   "name": "geometric mean ratio = exp(mean L)",
+   "ok": true,
+   "detail": "0.987402"
+  },
+  {
+   "name": "paper value = log(0.773) as PROTOCOL.md defines it",
+   "ok": true,
+   "detail": "-0.257476; unrounded Table 6 ratio gives -0.257948, a difference of 0.000472"
+  },
+  {
+   "name": "verdict follows PROTOCOL.md rules",
+   "ok": true,
+   "detail": "recomputed inconclusive"
+  },
+  {
+   "name": "mechanism rule follows PROTOCOL.md",
+   "ok": true,
+   "detail": "recomputed supported=False"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the outputs of seeds 1000 and 1001, seed fields relabelled",
+   "rejected": true,
+   "failed_checks": [
+    "per-seed primary L matches reported (16 of 16)",
+    "paired mechanism minus primary summary matches reported"
+   ]
+  },
+  {
+   "name": "score change: one sparse STBKR squared error times 1.5 (seed 1003)",
+   "rejected": true,
+   "failed_checks": [
+    "raw identities (split sizes, region membership, MSE/MAE/MNE from sq_err, grids, seed fields)"
+   ]
+  },
+  {
+   "name": "membership change: drop one sparse test tile from both methods (seed 1005)",
+   "rejected": true,
+   "failed_checks": [
+    "raw identities (split sizes, region membership, MSE/MAE/MNE from sq_err, grids, seed fields)"
+   ]
+  },
+  {
+   "name": "label flip: swap FBKR and STBKR blocks in sparse region (seed 1008)",
+   "rejected": true,
+   "failed_checks": [
+    "raw identities (split sizes, region membership, MSE/MAE/MNE from sq_err, grids, seed fields)"
+   ]
+  },
+  {
+   "name": "label flip: swap error values only, keep chosen params (seed 1010)",
+   "rejected": true,
+   "failed_checks": [
+    "per-seed primary L matches reported (16 of 16)",
+    "primary endpoint mean, SD, 95% and 90% CI, sign count and p match reported",
+    "paired mechanism minus primary summary matches reported"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.012678196543970415,
+  "primary_ci95": [
+   -0.07520095535810065,
+   0.04984456227015982
+  ],
+  "primary_n_negative": 8,
+  "mechanism_mean_L": 1.1359684881708223,
+  "mechanism_minus_primary": 1.1486466847147927,
+  "verdict": "inconclusive"
+ }
+}

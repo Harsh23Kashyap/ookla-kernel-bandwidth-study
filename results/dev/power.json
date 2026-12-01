@@ -1,0 +1,31 @@
+{
+ "source": "Georgia dev seeds 0,1,2, averaged targets",
+ "regions": {
+  "dense": {
+   "log_ratios": [
+    0.0144,
+    -0.0086,
+    -0.0638
+   ],
+   "mean": -0.0194,
+   "sd": 0.0402,
+   "mde_80pct_n16": 0.0282,
+   "halfwidth95_n16": 0.0197,
+   "n_for_halfwidth_0.05": 3,
+   "paper_log_ratio": -0.0571
+  },
+  "sparse": {
+   "log_ratios": [
+    0.0149,
+    -0.0585,
+    0.1107
+   ],
+   "mean": 0.0224,
+   "sd": 0.0848,
+   "mde_80pct_n16": 0.0594,
+   "halfwidth95_n16": 0.0416,
+   "n_for_halfwidth_0.05": 12,
+   "paper_log_ratio": -0.2273
+  }
+ }
+}

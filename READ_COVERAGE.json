@@ -1,0 +1,17 @@
+{"paper": {"title": "Mobile Internet Quality Estimation using Self-Tuning Kernel Regression", "version": "arXiv 2311.05641v1", "url": "https://arxiv.org/abs/2311.05641v1", "pdf_sha256": "ea07be629bcb800fe5af0bb902aab196d8b71c25b41c2b8562327afc56724740"},
+ "depth": "express",
+ "sections_read": ["Abstract", "1 Introduction", "2 Data Description", "3 Methodology (3.1 GP, 3.2 Kernel Regression, 3.3 Self-tuning Bandwidth Kernel Regression, 3.4 Data Preprocessing and Efficient Computation)", "4 Numerical Experiments (4.1 Experiment Setting, 4.2 Prediction, 4.3 Classification)", "5 Conclusion", "Tables 1 to 8"],
+ "pages_total": 9, "pages_read": 8, "pages_skimmed": 1,
+ "figures_total": 8,
+ "figures_inspected": ["Figure 5 (Georgia dense panel, GAd.png)", "Figure 7 (Georgia predictions: AG.png test data, GG.png GP, SG.png STBKR)"],
+ "code": {"repo": "none released (no link in paper or arXiv source)", "commit": "", "license": "not applicable", "files_read": [{"path": "private/paper/src/main.tex (arXiv source)", "lines": 566}]},
+ "excluded": [{"path": "page 9 (references)", "reason": "skimmed only; reference list, no results"}, {"path": "Figures 1 to 4, 6, 8 and panel FG.png of Figure 7", "reason": "data-description or New Mexico maps; captions read, images not inspected under the express time box"}],
+ "open_questions": [
+  "Which Ookla quarter or quarters form each dataset? The paper says data from 2019 to 2022 but not which files.",
+  "How is 'score' computed from download and upload speed? Ookla tiles carry avg_d_kbps and avg_u_kbps, not a score field.",
+  "The Georgia maps in Figure 7 fill a square, not the state outline; how were tiles selected or clipped to the state?",
+  "Is the k-nearest-neighbor averaging applied to test targets too? Figure 7 calls the top-left panel 'test data after data averaging', which would make the targets smoothed.",
+  "Bandwidth uses h(x) = c R_k(x)^2 on what coordinate scale (degrees or projected meters)?",
+  "Tables 1, 2, 5, 6 report a single 80/20 split with no seeds or intervals; how stable are the MSE and MNE gaps?",
+  "Map color bins in Figure 7 are per-panel quantiles, so panels are not on a shared scale."
+ ]}

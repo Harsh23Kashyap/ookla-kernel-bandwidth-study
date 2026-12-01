@@ -1,0 +1,17 @@
+{
+ "label": "AMENDMENT-1 portable runner check",
+ "runner": "scripts/run_eval_portable.py",
+ "runner_sha256": "1913c3db127faae67f9553ffdfd9176d0c3b329cfe20bd5626c992d84e8962a9",
+ "compared": "results/eval/NM-primary/seed1000.json vs results/amendment-1/eval/NM-primary/seed1000.json",
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "floats": "relative 1e-9",
+  "integers and strings": "exact"
+ },
+ "leaf_values_compared": 6021,
+ "differences": [],
+ "n_differences": 0,
+ "matched": true
+}

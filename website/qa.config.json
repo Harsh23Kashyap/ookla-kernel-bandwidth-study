@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-022-bench"],
+  "steps": [
+    {"name": "pick split 1003", "actions": [{"click": "[data-seed='1003']"}], "expect": [{"text": ["#evidence", "Split 1003"]}]},
+    {"name": "switch to the k = 50 arm", "actions": [{"click": "[data-arm=mechanism]"}], "expect": [{"text": ["#evidence", "k = 50 arm"]}]},
+    {"name": "open methods", "actions": [{"click": ".more details:first-child summary"}], "expect": [{"visible": ".more details:first-child p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

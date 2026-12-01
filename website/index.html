@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Self-tuning bandwidth on sparse New Mexico mobile tiles: a repeated-split test</title>
+  <meta name="description" content="A repeated-split test of whether self-tuning bandwidth kernel regression beats a fixed bandwidth on sparse Ookla mobile tiles in New Mexico, with a bench for every saved split.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs <code>data.json</code> from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="sheet" aria-labelledby="title">
+        <div class="sheet-text">
+          <p class="kicker">An independent study of one claim in a mobile-coverage paper</p>
+          <h1 id="title">Does a self-tuning bandwidth help on sparse mobile tiles?</h1>
+          <p class="lede">Mobile download speed is only known where people ran speed tests. The paper fills the gaps with kernel regression. It reports that letting each tile set its own bandwidth (STBKR) cuts error on sparse tiles against one fixed bandwidth (FBKR), and that both kernels beat a Gaussian process (GP).</p>
+          <p>We rebuilt the three methods, since no code was released, and ran them on New Mexico over 16 random splits of the same 7,472 tiles.</p>
+          <h2 class="finding-head">What we reproduced: GP control, New Mexico sparse and dense tiles</h2>
+          <p class="finding" data-claim="C4">The GP control matched the paper: GP MSE was above fixed-bandwidth MSE in 16 of 16 splits in both the sparse and dense regions.</p>
+          <p>The sparse-tile comparison of the two kernels, and how our setup differs from the paper's, is in <a href="#study">our study</a> below.</p>
+          <p><a class="button primary" href="#bench">Open the split bench</a></p>
+        </div>
+        <aside class="saved" aria-labelledby="gp-title">
+          <h2 id="gp-title">GP control in one saved split, New Mexico, k = 5 arm</h2>
+          <div id="gp-case"></div>
+        </aside>
+      </section>
+
+      <section class="halves" aria-label="The paper and our work">
+        <article class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper</h2>
+          <h3>What it set out to do</h3>
+          <p>Estimate mobile internet quality on map tiles that have few or no speed tests, using Ookla's public tiles, and show that a kernel whose bandwidth adapts to local tile density beats one fixed bandwidth where tiles are sparse.</p>
+          <h3>Method in plain terms</h3>
+          <p>Each unknown tile gets a weighted average of its nearest tested tiles. FBKR uses one bandwidth for every tile. STBKR scales the bandwidth by the distance to the tile's k-th neighbor, so isolated tiles reach further. A Gaussian process (GP) is the comparison model. Error is reported as MSE, MAE and maximum error, split into dense and sparse regions.</p>
+          <h3>Georgia development slice, 3 seeds</h3>
+          <p data-claim="C9">We reimplemented all three methods, since no code was released. The GP gap reproduced, but the sparse gain did not: our sparse STBKR to FBKR MSE ratio was 1.025 against the paper's 0.797.</p>
+          <h3>Our data against the paper's</h3>
+          <p data-claim="C10">We used Ookla mobile tiles from 2022 Q1 with download Mbps as the score. The paper names neither its quarter nor its score; our Georgia mean is 105.3 against the paper's 460.067, so absolute errors are not compared.</p>
+        </article>
+        <article id="study" class="half" aria-labelledby="ours-title" tabindex="-1">
+          <h2 id="ours-title">Our extension</h2>
+          <h3>New Mexico sparse tiles, k = 5 (primary arm)</h3>
+          <p data-claim="C1 C3">On sparse tiles, STBKR did not beat FBKR. The mean log MSE ratio was -0.013, 95% CI -0.075 to 0.050. It was below 0 in 8 of 16 splits (one-sided sign test p = 0.60), so the sealed target was missed and the verdict is inconclusive.</p>
+          <div class="saved inset" aria-labelledby="saved-title">
+            <h4 id="saved-title">One saved split, New Mexico sparse tiles, k = 5</h4>
+            <div id="saved-case"></div>
+          </div>
+          <h3>Difference in setup: New Mexico sparse tiles, k = 5, against the paper's Table 6</h3>
+          <p data-claim="C2">The paper's Table 6 ratio is 0.773 (log ratio -0.258). It lies outside our interval; our geometric mean MSE ratio was 0.987. The setups differ: the paper names neither its quarter nor its score, and our c grid was bounded on the low side (see the bandwidth grid below), so this gap is not evidence that the paper is wrong.</p>
+          <h3>New Mexico sparse tiles, k = 50 (mechanism arm)</h3>
+          <p data-claim="C5">We guessed the gain was hidden because cross-validation always kept 5 neighbors. Widening to k = 50 made the self-tuning method much worse: log MSE ratio +1.136, 95% CI 1.060 to 1.212, below 0 in 0 of 16 splits.</p>
+          <h3>Bandwidth grid, New Mexico sparse fits</h3>
+          <p data-claim="C6">STBKR picked c = 0.03, the lowest value in its grid, in 32 of 32 sparse fits. The grid was bounded on the low side, so a lower c is untested.</p>
+          <h3>Checks on the New Mexico runs</h3>
+          <p data-claim="C7 C8">A separately written validator recomputed every metric from saved squared errors: 20 of 20 checks passed and 5 of 5 planted corruptions were rejected. A clean rerun reproduced all 32 seed files with 0 differences across 192,528 values at 1e-9 relative tolerance.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+        <h2 id="bench-title">Split bench: New Mexico, 16 saved splits</h2>
+        <p class="note">Pick a split, read its error table, compare it with another split and export the pair. Every value comes from the validated seed files.</p>
+        <div class="bench-grid">
+          <div class="bench-side">
+            <h3 id="split-list-title">Splits</h3>
+            <ul id="split-list" class="split-list" aria-labelledby="split-list-title"></ul>
+          </div>
+          <div class="bench-main">
+            <fieldset class="switch">
+              <legend>Neighbor count</legend>
+              <button type="button" data-arm="primary" aria-pressed="true">k = 5, primary arm</button>
+              <button type="button" data-arm="mechanism" aria-pressed="false">k = 50, mechanism arm</button>
+            </fieldset>
+            <fieldset class="switch">
+              <legend>Region</legend>
+              <button type="button" data-region="sparse" aria-pressed="true">Sparse tiles</button>
+              <button type="button" data-region="dense" aria-pressed="false">Dense tiles</button>
+            </fieldset>
+            <h3 id="evidence-title">Evidence</h3>
+            <div id="evidence" aria-live="polite"></div>
+            <div class="compare">
+              <label for="compare-pick">Compare with split</label>
+              <select id="compare-pick"></select>
+              <div id="compare-out" aria-live="polite"></div>
+            </div>
+            <div class="actions">
+              <button id="export" type="button" class="primary">Export this pair as JSON</button>
+              <button id="play" type="button">Play splits</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="muted">paused</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-title">
+        <h2 id="chart-title">Log MSE ratio per split, New Mexico sparse tiles, both arms</h2>
+        <p class="note">Each dot is one split: log(MSE of STBKR / MSE of FBKR). Left of 0 means the self-tuning method had lower error. The dashed line is the paper's reported value.</p>
+        <div class="scroll-region" tabindex="0" role="region" aria-label="Split chart"><div id="chart"></div></div>
+        <details>
+          <summary>Chart values as a table</summary>
+          <div class="scroll-region" tabindex="0" role="region" aria-label="Chart values"><table id="chart-table"></table></div>
+        </details>
+      </section>
+
+      <section class="more" aria-label="Methods, limits, evidence and sources">
+        <details>
+          <summary>Methods</summary>
+          <p>Data: Ookla open mobile tiles, 2022 Q1, cut to a New Mexico bounding box (7,472 tiles). Score: mean download speed in Mbps. Each split holds out a random fifth of the tiles for testing. Per region, cross-validation on the training tiles picks the neighbor count k and the bandwidth parameter: h for FBKR, the scale c for STBKR. In the primary arm k comes from the paper's range and the chosen value is shown per split on the bench; the mechanism arm fixes k = 50 and has no GP. A tile is dense when its grid cell holds more tiles than the average non-empty cell. The protocol, code and lockfile were sealed before New Mexico was touched.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>The 16 splits reuse the same 7,472 tiles, so the intervals measure split-to-split variation, not variation across regions or quarters.</li>
+            <li>One region and one quarter. The paper's score and quarter are unknown, so this is a difference in setup, not evidence that the paper is wrong.</li>
+            <li>The c grid stopped at 0.03 and STBKR chose that edge in 32 of 32 sparse fits.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ol id="claims-list" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: "Mobile Internet Quality Estimation using Self-Tuning Kernel Regression", <a href="https://arxiv.org/abs/2311.05641v1">arXiv 2311.05641v1</a>. Ellen Zegura is one of the five authors.</li>
+            <li>Data: <a href="https://github.com/teamookla/ookla-open-data">Ookla open data</a>, CC BY-NC-SA 4.0. Tile values on this page are derived from it under the same license.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Mobile Internet Quality Estimation using Self-Tuning Kernel Regression"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

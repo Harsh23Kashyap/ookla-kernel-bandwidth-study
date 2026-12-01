@@ -1,0 +1,153 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On New Mexico sparse-region tiles, over 16 random splits of the same 7,472 tiles, self-tuning bandwidth kernel regression did not beat the fixed-bandwidth version: mean log MSE ratio -0.013, 95% CI -0.075 to 0.050.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/primary_endpoint/mean",
+    "results/extension-analysis.json#/primary_endpoint/ci95",
+    "results/extension-analysis.json#/primary_endpoint/n",
+    "results/eval-validation.json#/recomputed"
+   ],
+   "display_values": [
+    "16",
+    "7,472",
+    "-0.013",
+    "95%",
+    "-0.075",
+    "0.050"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paper's Table 6 ratio of 0.773 (log ratio -0.258) lies outside that interval; our geometric mean MSE ratio was 0.987.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/primary_endpoint/paper_value",
+    "results/extension-analysis.json#/primary_endpoint/ratio_geomean"
+   ],
+   "display_values": [
+    "6",
+    "0.773",
+    "-0.258",
+    "0.987"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The log ratio was below 0 in 8 of 16 splits (one-sided sign test p = 0.60), so the sealed target was missed and the verdict is inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/primary_endpoint/n_negative",
+    "results/extension-analysis.json#/primary_endpoint/sign_test_p_one_sided",
+    "results/extension-analysis.json#/primary_endpoint/verdict"
+   ],
+   "display_values": [
+    "0",
+    "8",
+    "16",
+    "0.60"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The GP control matched the paper: GP MSE was above fixed-bandwidth MSE in 16 of 16 splits in both the sparse and dense regions.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/secondary/gp_mse_above_fbkr_seeds_of_16"
+   ],
+   "display_values": [
+    "16"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Widening the neighbor count from k = 5 to k = 50 made the self-tuning method much worse: sparse log MSE ratio +1.136, 95% CI 1.060 to 1.212, below 0 in 0 of 16 splits.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/mechanism_arm/mean",
+    "results/extension-analysis.json#/mechanism_arm/ci95",
+    "results/extension-analysis.json#/mechanism_minus_primary/supported"
+   ],
+   "display_values": [
+    "5",
+    "50",
+    "+1.136",
+    "95%",
+    "1.060",
+    "1.212",
+    "0",
+    "16"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The self-tuning method picked c = 0.03, the lowest value in its grid, in 32 of 32 sparse fits.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-analysis.json#/secondary/chosen"
+   ],
+   "display_values": [
+    "0.03",
+    "32"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A separately written validator recomputed every metric from saved squared errors: 20 of 20 checks passed and 5 of 5 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/eval-validation.json#/checks",
+    "results/eval-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "20",
+    "5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun reproduced all 32 seed files with 0 differences across 192,528 values at 1e-9 relative tolerance.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/counts",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "32",
+    "0",
+    "192,528",
+    "1e-9"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the Georgia development slice (3 seeds), the sparse MSE ratio was 1.025 against the paper's 0.797.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3",
+    "1.025",
+    "0.797"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Our data differ from the paper's setup: Ookla mobile 2022 Q1 with download Mbps as the score, a Georgia mean of 105.3 against the paper's 460.067.",
+   "label": "actual local execution",
+   "evidence": [
+    "CONTINUATION.md",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "2022",
+    "1",
+    "105.3",
+    "460.067"
+   ]
+  }
+ ]
+}
