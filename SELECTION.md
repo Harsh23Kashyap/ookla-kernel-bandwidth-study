@@ -1,6 +1,5 @@
 # Paper selection: Ellen Zegura
 
-Checked: 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No pre-screen file existed at tracker/eligibility/ellen-zegura-georgia-tech.json, so nothing was inherited. Candidates came from the OpenAlex works list for author A5046123988 (2021 onward, 41 works) filtered to quantitative networking papers with an open-access PDF.
 
 ## Candidate 1: Mobile Internet Quality Estimation using Self-Tuning Kernel Regression
 
